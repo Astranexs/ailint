@@ -9,9 +9,11 @@ from openai import OpenAI
 # Good: API key from environment
 client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
 
+
 # Good: Input sanitized before use
 def sanitize(text):
     return text.strip()[:1000]
+
 
 user_input = sanitize(input("Enter query: "))
 

@@ -133,16 +133,14 @@ class COST003NoStreaming(BaseRule):
             ):
                 stream_arg = self._get_keyword_arg(call, "stream")
                 if stream_arg is None or (
-                        isinstance(stream_arg, ast.Constant)
-                        and stream_arg.value is not True
-                    ):
-                        violations.append(
-                            self._make_violation(
-                                call,
-                                f"max_tokens is {max_tokens_arg.value} but streaming "
-                                "is not enabled",
-                            )
+                    isinstance(stream_arg, ast.Constant) and stream_arg.value is not True
+                ):
+                    violations.append(
+                        self._make_violation(
+                            call,
+                            f"max_tokens is {max_tokens_arg.value} but streaming is not enabled",
                         )
+                    )
 
         return violations
 

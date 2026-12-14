@@ -29,8 +29,7 @@ def assert_violation_found(source: str, rule_code: str, *, min_count: int = 1) -
     """Assert that at least min_count violations are found for the given rule."""
     violations = find_violations(source, rule_code)
     assert len(violations) >= min_count, (
-        f"Expected at least {min_count} {rule_code} violation(s), "
-        f"got {len(violations)}"
+        f"Expected at least {min_count} {rule_code} violation(s), got {len(violations)}"
     )
     return violations
 

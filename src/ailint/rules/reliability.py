@@ -66,9 +66,7 @@ class REL002NoRetryLogic(BaseRule):
             "API calls can fail transiently due to rate limits or server errors. "
             "Retry with exponential backoff for resilient applications."
         ),
-        fix_suggestion=(
-            "Use tenacity, backoff, or manual retry logic with exponential backoff."
-        ),
+        fix_suggestion=("Use tenacity, backoff, or manual retry logic with exponential backoff."),
     )
 
     _RETRY_DECORATORS = {"retry", "retrying", "backoff.on_exception", "with_retries"}
@@ -87,7 +85,11 @@ class REL002NoRetryLogic(BaseRule):
         for node in ast.walk(self.tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 api_calls = self._find_api_calls_in(node)
-                if api_calls and not self._has_retry_decorator(node) and not self._has_retry_loop(node):
+                if (
+                    api_calls
+                    and not self._has_retry_decorator(node)
+                    and not self._has_retry_loop(node)
+                ):
                     violations.append(
                         self._make_violation(
                             api_calls[0],
@@ -103,8 +105,10 @@ class REL002NoRetryLogic(BaseRule):
                 for alias in node.names:
                     if alias.name in self._RETRY_IMPORTS:
                         return True
-            elif isinstance(node, ast.ImportFrom) and node.module and any(
-                node.module.startswith(m) for m in self._RETRY_IMPORTS
+            elif (
+                isinstance(node, ast.ImportFrom)
+                and node.module
+                and any(node.module.startswith(m) for m in self._RETRY_IMPORTS)
             ):
                 return True
         return False

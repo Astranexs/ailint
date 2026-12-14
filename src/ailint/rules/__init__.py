@@ -110,9 +110,7 @@ class BaseRule(ABC):
                 return kw.value
         return None
 
-    def _node_is_inside(
-        self, target: ast.AST, container_type: type
-    ) -> ast.AST | None:
+    def _node_is_inside(self, target: ast.AST, container_type: type) -> ast.AST | None:
         """Check if a node is nested inside a specific container type.
 
         Returns the container node if found, else None.
@@ -138,11 +136,7 @@ def get_all_rules() -> dict[str, type[BaseRule]]:
 
 def get_rules_by_category(category: Category) -> dict[str, type[BaseRule]]:
     """Return rules filtered by category."""
-    return {
-        code: cls
-        for code, cls in _RULE_REGISTRY.items()
-        if cls.rule_info.category == category
-    }
+    return {code: cls for code, cls in _RULE_REGISTRY.items() if cls.rule_info.category == category}
 
 
 def get_rule(code: str) -> type[BaseRule] | None:

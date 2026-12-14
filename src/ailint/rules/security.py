@@ -10,18 +10,25 @@ from ailint.types import Category, RuleInfo, Severity, Violation
 
 # Patterns that look like API keys
 _API_KEY_PATTERNS = [
-    re.compile(r"sk-[a-zA-Z0-9]{20,}"),           # OpenAI keys
-    re.compile(r"sk-proj-[a-zA-Z0-9]{20,}"),       # OpenAI project keys
-    re.compile(r"sk-ant-[a-zA-Z0-9]{20,}"),        # Anthropic keys
-    re.compile(r"AIza[a-zA-Z0-9_-]{35}"),          # Google API keys
-    re.compile(r"key-[a-zA-Z0-9]{32,}"),           # Generic API keys
+    re.compile(r"sk-[a-zA-Z0-9]{20,}"),  # OpenAI keys
+    re.compile(r"sk-proj-[a-zA-Z0-9]{20,}"),  # OpenAI project keys
+    re.compile(r"sk-ant-[a-zA-Z0-9]{20,}"),  # Anthropic keys
+    re.compile(r"AIza[a-zA-Z0-9_-]{35}"),  # Google API keys
+    re.compile(r"key-[a-zA-Z0-9]{32,}"),  # Generic API keys
 ]
 
 # Variable names likely to hold API keys
 _KEY_VAR_NAMES = {
-    "api_key", "apikey", "api_secret", "secret_key",
-    "openai_api_key", "anthropic_api_key", "google_api_key",
-    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGLE_API_KEY",
+    "api_key",
+    "apikey",
+    "api_secret",
+    "secret_key",
+    "openai_api_key",
+    "anthropic_api_key",
+    "google_api_key",
+    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
+    "GOOGLE_API_KEY",
 }
 
 # Sensitive data patterns for SEC005
@@ -152,9 +159,18 @@ class SEC002UnsanitizedUserInput(BaseRule):
 
     # Names that suggest user input
     _USER_INPUT_NAMES = {
-        "user_input", "user_message", "user_query", "user_prompt",
-        "user_text", "query", "request_body", "form_data",
-        "request_text", "input_text", "raw_input", "user_data",
+        "user_input",
+        "user_message",
+        "user_query",
+        "user_prompt",
+        "user_text",
+        "query",
+        "request_body",
+        "form_data",
+        "request_text",
+        "input_text",
+        "raw_input",
+        "user_data",
     }
 
     def check(self) -> list[Violation]:
@@ -166,9 +182,7 @@ class SEC002UnsanitizedUserInput(BaseRule):
 
         return violations
 
-    def _check_fstring_in_messages(
-        self, call: ast.Call, violations: list[Violation]
-    ) -> None:
+    def _check_fstring_in_messages(self, call: ast.Call, violations: list[Violation]) -> None:
         """Check for f-strings containing user input in message content."""
         messages_arg = self._get_keyword_arg(call, "messages")
         content_arg = self._get_keyword_arg(call, "content")
@@ -191,9 +205,7 @@ class SEC002UnsanitizedUserInput(BaseRule):
                                     )
                                 )
 
-    def _check_format_in_messages(
-        self, call: ast.Call, violations: list[Violation]
-    ) -> None:
+    def _check_format_in_messages(self, call: ast.Call, violations: list[Violation]) -> None:
         """Check for .format() calls with user input in messages."""
         messages_arg = self._get_keyword_arg(call, "messages")
         content_arg = self._get_keyword_arg(call, "content")

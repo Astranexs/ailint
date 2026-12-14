@@ -35,8 +35,7 @@ class BP001MissingSystemMessage(BaseRule):
 
             # Only applies to chat completions
             if not any(
-                call_str.endswith(p)
-                for p in ["chat.completions.create", "ChatCompletion.create"]
+                call_str.endswith(p) for p in ["chat.completions.create", "ChatCompletion.create"]
             ):
                 continue
 
@@ -106,13 +105,13 @@ class BP002HighTemperatureDeterministic(BaseRule):
                 and isinstance(temp_arg.value, (int, float))
                 and temp_arg.value > self.HIGH_TEMP_THRESHOLD
             ):
-                    violations.append(
-                        self._make_violation(
-                            temp_arg,
-                            f"Temperature set to {temp_arg.value}, which is "
-                            "unusually high and will produce very random output",
-                        )
+                violations.append(
+                    self._make_violation(
+                        temp_arg,
+                        f"Temperature set to {temp_arg.value}, which is "
+                        "unusually high and will produce very random output",
                     )
+                )
 
         return violations
 
@@ -325,18 +324,13 @@ class BP005NoModelFallback(BaseRule):
                 has_call_in_body = False
                 has_call_in_handler = False
 
-                for body_child in ast.walk(
-                    ast.Module(body=node.body, type_ignores=[])
-                ):
+                for body_child in ast.walk(ast.Module(body=node.body, type_ignores=[])):
                     if body_child is call:
                         has_call_in_body = True
 
                 for handler in node.handlers:
                     for handler_child in ast.walk(handler):
-                        if (
-                            isinstance(handler_child, ast.Call)
-                            and self._is_api_call(handler_child)
-                        ):
+                        if isinstance(handler_child, ast.Call) and self._is_api_call(handler_child):
                             has_call_in_handler = True
 
                 if has_call_in_body and has_call_in_handler:

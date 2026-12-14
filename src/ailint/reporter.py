@@ -24,9 +24,7 @@ def format_text(result: LintResult, *, color: bool = True) -> str:
             lines.append(_colorize(current_file, "bold", color=color))
 
         severity_str = _severity_indicator(v.severity, color=color)
-        lines.append(
-            f"  {v.line}:{v.col}  {severity_str}  {v.code}  {v.message}"
-        )
+        lines.append(f"  {v.line}:{v.col}  {severity_str}  {v.code}  {v.message}")
         if v.snippet:
             lines.append(f"    > {v.snippet}")
 
@@ -59,9 +57,7 @@ def format_sarif(result: LintResult) -> str:
                 "name": v.rule.name,
                 "shortDescription": {"text": v.rule.description},
                 "fullDescription": {"text": v.rule.rationale or v.rule.description},
-                "defaultConfiguration": {
-                    "level": _severity_to_sarif_level(v.severity)
-                },
+                "defaultConfiguration": {"level": _severity_to_sarif_level(v.severity)},
                 "helpUri": f"https://github.com/ailint-dev/ailint#rule-{v.code.lower()}",
             }
 

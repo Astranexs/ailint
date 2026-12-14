@@ -38,9 +38,7 @@ class TestAilintConfig:
         assert not config.should_run_rule("SEC002")
 
     def test_per_file_ignores(self) -> None:
-        config = AilintConfig(
-            per_file_ignores={"tests/*": ["SEC001", "REL001"]}
-        )
+        config = AilintConfig(per_file_ignores={"tests/*": ["SEC001", "REL001"]})
         assert config.should_ignore_for_file("SEC001", "tests/test_foo.py")
         assert config.should_ignore_for_file("REL001", "tests/test_bar.py")
         assert not config.should_ignore_for_file("SEC001", "src/app.py")
@@ -56,9 +54,7 @@ class TestLoadConfig:
         assert config.ignore == []
 
     def test_load_yaml_config(self) -> None:
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".yml", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".yml", delete=False) as f:
             f.write("""
 select:
   - SEC
@@ -88,9 +84,7 @@ max-line-length: 100
         Path(f.name).unlink()
 
     def test_load_empty_yaml(self) -> None:
-        with tempfile.NamedTemporaryFile(
-            mode="w", suffix=".yml", delete=False
-        ) as f:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".yml", delete=False) as f:
             f.write("")
             f.flush()
             config = load_config(f.name)

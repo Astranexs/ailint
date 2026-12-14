@@ -80,12 +80,14 @@ class TestCLIOptions:
 
     def test_ignore_rule(self) -> None:
         # Ignoring all rules should give 0
-        result = main([
-            str(FIXTURES_DIR / "unreliable.py"),
-            "--ignore",
-            "SEC001,REL001,REL002,REL003,REL004,REL005,COST001,COST002,COST003,COST004,"
-            "DEP001,DEP002,DEP003,BP001,BP002,BP003,BP004,BP005",
-        ])
+        result = main(
+            [
+                str(FIXTURES_DIR / "unreliable.py"),
+                "--ignore",
+                "SEC001,REL001,REL002,REL003,REL004,REL005,COST001,COST002,COST003,COST004,"
+                "DEP001,DEP002,DEP003,BP001,BP002,BP003,BP004,BP005",
+            ]
+        )
         assert result == 0
 
 

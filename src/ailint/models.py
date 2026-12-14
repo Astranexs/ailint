@@ -33,12 +33,8 @@ DEPRECATED_MODELS: dict[str, ModelInfo] = {
     # OpenAI deprecated snapshots
     "gpt-4-0314": ModelInfo("gpt-4-0314", "openai", CostTier.VERY_HIGH, True, "gpt-4o"),
     "gpt-4-0613": ModelInfo("gpt-4-0613", "openai", CostTier.VERY_HIGH, True, "gpt-4o"),
-    "gpt-4-32k-0314": ModelInfo(
-        "gpt-4-32k-0314", "openai", CostTier.VERY_HIGH, True, "gpt-4o"
-    ),
-    "gpt-4-32k-0613": ModelInfo(
-        "gpt-4-32k-0613", "openai", CostTier.VERY_HIGH, True, "gpt-4o"
-    ),
+    "gpt-4-32k-0314": ModelInfo("gpt-4-32k-0314", "openai", CostTier.VERY_HIGH, True, "gpt-4o"),
+    "gpt-4-32k-0613": ModelInfo("gpt-4-32k-0613", "openai", CostTier.VERY_HIGH, True, "gpt-4o"),
     "gpt-3.5-turbo-0301": ModelInfo(
         "gpt-3.5-turbo-0301", "openai", CostTier.LOW, True, "gpt-4o-mini"
     ),
@@ -70,9 +66,7 @@ DEPRECATED_MODELS: dict[str, ModelInfo] = {
     "claude-instant-1.2": ModelInfo(
         "claude-instant-1.2", "anthropic", CostTier.LOW, True, "claude-sonnet-4-20250514"
     ),
-    "claude-2": ModelInfo(
-        "claude-2", "anthropic", CostTier.HIGH, True, "claude-sonnet-4-20250514"
-    ),
+    "claude-2": ModelInfo("claude-2", "anthropic", CostTier.HIGH, True, "claude-sonnet-4-20250514"),
     "claude-2.0": ModelInfo(
         "claude-2.0", "anthropic", CostTier.HIGH, True, "claude-sonnet-4-20250514"
     ),

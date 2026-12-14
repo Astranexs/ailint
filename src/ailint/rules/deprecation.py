@@ -129,8 +129,7 @@ class DEP003DeprecatedParameter(BaseRule):
                         violations.append(
                             self._make_violation(
                                 kw,
-                                f"Deprecated parameter '{kw.arg}': "
-                                f"{params[kw.arg]}",
+                                f"Deprecated parameter '{kw.arg}': {params[kw.arg]}",
                             )
                         )
 
