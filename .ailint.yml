@@ -1,0 +1,26 @@
+# ailint configuration
+# See https://github.com/ailint-dev/ailint for documentation
+
+# Which rule categories or specific rules to run
+# Omit to run all rules
+# select:
+#   - SEC
+#   - REL
+#   - COST
+#   - DEP
+#   - BP
+
+# Rules to ignore globally
+ignore: []
+
+# Per-file rule ignores (glob patterns)
+per-file-ignores:
+  tests/*:
+    - SEC001
+    - REL001
+
+# Which LLM providers to check for
+target-providers:
+  - openai
+  - anthropic
+  - google

@@ -1,0 +1,46 @@
+name: Feature Request
+description: Suggest a new rule or feature for ailint
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a feature! We especially welcome new lint rule ideas.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Feature Type
+      options:
+        - New lint rule
+        - New provider support
+        - CLI improvement
+        - Configuration option
+        - Output format
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the feature you'd like
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example Code
+      description: If proposing a new rule, show code that should trigger it
+      render: python
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why is this useful?
+      description: Explain why this would benefit ailint users
+    validations:
+      required: true
